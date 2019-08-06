@@ -4,5 +4,5 @@ ykrustc is a fork of the Rust language which aims to build a meta-tracing system
 
 ## Table of Contents
 
- * [Intermediate Languages](irs.md)
+ * [Intermediate Representations](irs.md)
  * [Software and Hardware Tracing](swt_hwt.md)
