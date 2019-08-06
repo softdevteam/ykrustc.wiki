@@ -1,7 +1,8 @@
 Welcome to the ykrustc wiki!
 
-ykrustc is a fork of the Rust language which aims to build a meta-tracing system from Rust. Imagine PyPy, but where your interpreter is written in Rust instead of RPython.
+ykrustc is a fork of the Rust language which aims to build a meta-tracing system from Rust. The tracing system as a whole is called *Yorick*. Imagine PyPy, but where your interpreter is written in Rust instead of RPython.
 
 ## Table of Contents
 
+ * [Intermediate Languages](irs.md)
  * [Software and Hardware Tracing](swt_hwt.md)
