@@ -13,4 +13,14 @@ In software tracing mode, ykrustc inserts calls to a trace recorder at the begin
 
 In hardware tracing mode, we will use [Intel Processor Trace](https://software.intel.com/en-us/blogs/2013/09/18/processor-tracing) to do trace collection. The chip gives us a trace of virtual addresses which we then map back to SIR locations.
 
-This is not yet implemented.
+## Selecting a Tracing Mode
+
+When you build a Rust project that you want to trace, the binary must be built for a specific tracer backend.
+
+To choose a backend, you pass `-C tracer=T` to `rustc`, where `T` is one of `hw`, `sw, or `off`. Passing `off` is the same as omitting the option altogether.
+
+`-C tracer` is a tracked flag: changing it will trigger a rebuild (but bear in mind that your standard library will not be rebuilt. See below).
+
+## Considerations when building ykrustc itself.
+
+When you build ykrustc using `x.py` you will need to decide what tracing support the standard library should be built with. You must set `STD_TRACER_MODE` to `hw`, `sw`, or `off`.
