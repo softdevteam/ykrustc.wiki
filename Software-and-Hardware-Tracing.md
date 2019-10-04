@@ -19,6 +19,8 @@ When you build a Rust project that you want to trace, the binary must be built f
 
 To choose a backend, you pass `-C tracer=T` to `rustc`, where `T` is one of `hw`, `sw, or `off`. Passing `off` is the same as omitting the option altogether.
 
+If you are using `cargo`, you will need to add this flag to the `RUSTFLAGS` environment.
+
 `-C tracer` is a tracked flag: changing it will trigger a rebuild (but bear in mind that your standard library will not be rebuilt. See below).
 
 ## Considerations when building ykrustc itself.
