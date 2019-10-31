@@ -22,7 +22,7 @@ The change author raises two PRs: one for `yk` and one for `ykrustc`.
 
 The reviewer conducts a review of the changes to the `yk` repo first. We get the branch squashed and ready, but we don't merge it just yet. If we were to try it'd fail. Remember: we need the compiler change in first.
 
-3. **Review and merge ykrustc**
+3. **Review ykrustc**
 
 Next the reviewer switches to the `ykrustc` pull request and conducts a review there. We get this branch squashed and ready to merge, but stop short of invoking bors.
 
