@@ -30,8 +30,7 @@ Next the reviewer switches to the `ykrustc` pull request and conducts a review t
 
 Next the reviewer should ask the PR author to push a "cycle breaker" commit to `ykrustc`. This commit overrides the compiler's dependency on `ykpack`, making it instead use the commit hash for the head of the branch we reviewed in stage 2.
 
-Here's an example cycle breaker commit:
-https://github.com/softdevteam/ykrustc/commit/abd1c2b7669c4ab6be8f9a9e6c1704a7e70c2088
+[Here's an example cycle breaker commit](https://github.com/softdevteam/ykrustc/commit/abd1c2b7669c4ab6be8f9a9e6c1704a7e70c2088)
 
 4. ** Merge ykrustc**
 
