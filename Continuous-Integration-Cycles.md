@@ -14,16 +14,33 @@ This leads to a problem: if you change the format of the SIR (change the seriali
 
 We break the cycle using a 3-PR model as follows:
 
- * The reviewer conducts a review of the changes to the `yk` repo first. Get it ready for merge, but don't merge it yet.
- * The PR author then adds a separate commit to `ykrustc` which overrides the dependency on `ykpack`, pointing instead to the git revision containing the breaking changes. E.g.:
+1. **Raise the first two PRs**
 
-```
-[dependencies]                                                                                                                                                 
-...                                                                                                             
-#ykpack = { git = "https://github.com/softdevteam/yk" }                                                                                                        
-ykpack = { git = "https://github.com/vext01/yk", rev = "<git hash>" }
-```
+The change author raises two PRs: one for `yk` and one for `ykrustc`.
 
- * The reviewer then reviews the `ykrustc` change and invokes bors to do the merge.
- * Once this is merged, the `yk` change can be merged.
- * Once that is merged, a new PR can be raised which simply backs out the dependency override in `ykrustc`.
+2. **yk review**
+
+The reviewer conducts a review of the changes to the `yk` repo first. We get the branch squashed and ready, but we don't merge it just yet. If we were to try it'd fail. Remember: we need the compiler change in first.
+
+2. **Review and merge ykrustc**
+
+Next the reviewer switches to the `ykrustc` pull request and conducts a review there. We get this branch squashed and ready to merge, but stop short of invoking bors.
+
+3. **Cycle breaker commit**
+
+Next the reviewer should ask the PR author to push a "cycle breaker" commit to `ykrustc`. This commit overrides the compiler's dependency on `ykpack`, making it instead use the commit hash for the head of the branch we reviewed in stage 2.
+
+Here's an example cycle breaker commit:
+https://github.com/softdevteam/ykrustc/commit/abd1c2b7669c4ab6be8f9a9e6c1704a7e70c2088
+
+4. ** Merge ykrustc**
+
+Once the cycle breaker commit is added, the reviewer can invoke bors to have the compiler change merged.
+
+3. **Merge the ykpack change**
+
+Assuming the previous step worked, the CI server has now cached a version of `ykrustc` which uses the new `ykpack`. Now we can continue to invoke bors on the branch we reviewed in step 2 and CI will use the newly cached compiler to build it, before merging the branch.
+
+4. **Undo the cycle breaker commit**
+
+Now that the `ykpack` changes are on the master branch of `yk`, we can revert the cycle breaker commit we introduced to `ykrustc` in step 3. The change author raises a new PR for this.
