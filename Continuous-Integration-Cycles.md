@@ -32,14 +32,14 @@ Next the reviewer should ask the PR author to push a "cycle breaker" commit to `
 
 [Here's an example cycle breaker commit](https://github.com/softdevteam/ykrustc/commit/abd1c2b7669c4ab6be8f9a9e6c1704a7e70c2088)
 
-4. ** Merge ykrustc**
+4. **Merge ykrustc**
 
 Once the cycle breaker commit is added, the reviewer can invoke bors to have the compiler change merged.
 
-3. **Merge the ykpack change**
+5. **Merge the ykpack change**
 
 Assuming the previous step worked, the CI server has now cached a version of `ykrustc` which uses the new `ykpack`. Now we can continue to invoke bors on the branch we reviewed in step 2 and CI will use the newly cached compiler to build it, before merging the branch.
 
-4. **Undo the cycle breaker commit**
+6. **Undo the cycle breaker commit**
 
 Now that the `ykpack` changes are on the master branch of `yk`, we can revert the cycle breaker commit we introduced to `ykrustc` in step 3. The change author raises a new PR for this.
