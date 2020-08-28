@@ -19,10 +19,13 @@ When you build a Rust project that you want to trace, the binary must be built f
 
 To choose a backend, you pass `-C tracer=T` to `rustc`, where `T` is one of `hw`, `sw, or `off`. Passing `off` is the same as omitting the option altogether.
 
-If you are using `cargo`, you will need to add this flag to the `RUSTFLAGS` environment.
+If you are using `cargo`, you will need to add this flag to the `RUSTFLAGS` environment, e.g. `RUSTFLAGS="-C tracer=hw" cargo build`.
 
 `-C tracer` is a tracked flag: changing it will trigger a rebuild (but bear in mind that your standard library will not be rebuilt. See below).
 
 ## Considerations when building ykrustc itself.
 
-When you build ykrustc using `x.py` you will need to decide what tracing support the standard library should be built with. You must set `STD_TRACER_MODE` to `hw`, `sw`, or `off`.
+When you build ykrustc using `x.py` you will need to decide what tracing support the standard library should be built with. You must set `STD_TRACER_MODE` to `hw`, `sw`, or `off`:
+```
+STD_TRACER_MODE=hw ./x.py build --stage 1
+```
