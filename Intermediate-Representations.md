@@ -11,7 +11,7 @@ The resulting SIR is serialised using serde and linked into the `.yk_sir` ELF se
 
 The SIR data structures are in an [externally maintained crate](https://github.com/softdevteam/ykpack) so they can be shared by the compiler and the JIT runtime.
 
-SIR lowering [is performed here](https://github.com/softdevteam/ykrustc/blob/master/src/librustc_yk_sections/emit_sir.rs).
+SIR lowering [is performed here](https://github.com/softdevteam/ykrustc/blob/master/compiler/rustc_codegen_ssa/src/sir.rs).
 
 ## Tracing IR (TIR)
 
